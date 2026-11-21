@@ -1,0 +1,81 @@
+{
+ "ds": "imagenet",
+ "family": "lfcbm",
+ "K_full": 4589,
+ "n_rows": 765,
+ "parts": {
+  "imagenet_lfcbm_shard0of6.npz": {
+   "git_commit": "b071edca2a6ff9c0f60f88b4a0756bcf7419cf9c",
+   "slurm_job_id": "9070626",
+   "slurm_node": "uc2n578",
+   "slurm_partition": "gpu_a100_short",
+   "host": "uc2n578.localdomain",
+   "slurm_array": "3",
+   "device": "cuda",
+   "threads": 1,
+   "seconds": 213.4926257133484
+  },
+  "imagenet_lfcbm_shard1of6.npz": {
+   "git_commit": "b071edca2a6ff9c0f60f88b4a0756bcf7419cf9c",
+   "slurm_job_id": "9070801",
+   "slurm_node": "uc2n577",
+   "slurm_partition": "gpu_a100_short",
+   "host": "uc2n577.localdomain",
+   "slurm_array": "4",
+   "device": "cuda",
+   "threads": 1,
+   "seconds": 216.47674751281738
+  },
+  "imagenet_lfcbm_shard2of6.npz": {
+   "git_commit": "b071edca2a6ff9c0f60f88b4a0756bcf7419cf9c",
+   "slurm_job_id": "9070802",
+   "slurm_node": "uc2n579",
+   "slurm_partition": "gpu_a100_short",
+   "host": "uc2n579.localdomain",
+   "slurm_array": "5",
+   "device": "cuda",
+   "threads": 1,
+   "seconds": 219.05724596977234
+  },
+  "imagenet_lfcbm_shard3of6.npz": {
+   "git_commit": "b071edca2a6ff9c0f60f88b4a0756bcf7419cf9c",
+   "slurm_job_id": "9070838",
+   "slurm_node": "uc2n561",
+   "slurm_partition": "gpu_a100_short",
+   "host": "uc2n561.localdomain",
+   "slurm_array": "6",
+   "device": "cuda",
+   "threads": 1,
+   "seconds": 193.67213249206543
+  },
+  "imagenet_lfcbm_shard4of6.npz": {
+   "git_commit": "b071edca2a6ff9c0f60f88b4a0756bcf7419cf9c",
+   "slurm_job_id": "9070839",
+   "slurm_node": "uc2n567",
+   "slurm_partition": "gpu_a100_short",
+   "host": "uc2n567.localdomain",
+   "slurm_array": "7",
+   "device": "cuda",
+   "threads": 1,
+   "seconds": 191.00906801223755
+  },
+  "imagenet_lfcbm_shard5of6.npz": {
+   "git_commit": "b071edca2a6ff9c0f60f88b4a0756bcf7419cf9c",
+   "slurm_job_id": "9070840",
+   "slurm_node": "uc2n569",
+   "slurm_partition": "gpu_a100_short",
+   "host": "uc2n569.localdomain",
+   "slurm_array": "8",
+   "device": "cuda",
+   "threads": 1,
+   "seconds": 192.67349886894226
+  }
+ },
+ "merge": {
+  "git_commit": "b071edca2a6ff9c0f60f88b4a0756bcf7419cf9c",
+  "slurm_job_id": "9070104",
+  "slurm_node": "uc2n844",
+  "slurm_partition": "cpu_il",
+  "host": "uc2n844.localdomain"
+ }
+}

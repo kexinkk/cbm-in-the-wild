@@ -1,0 +1,26 @@
+{
+ "ds": "cub",
+ "family": "pcbm",
+ "K_full": 112,
+ "n_rows": 57,
+ "parts": {
+  "cub_pcbm_shard0of1.npz": {
+   "git_commit": "b071edca2a6ff9c0f60f88b4a0756bcf7419cf9c",
+   "slurm_job_id": "9070070",
+   "slurm_node": "uc2n692",
+   "slurm_partition": "cpu_il",
+   "host": "uc2n692.localdomain",
+   "slurm_array": null,
+   "device": "cpu",
+   "threads": 16,
+   "seconds": 2.6717209815979004
+  }
+ },
+ "merge": {
+  "git_commit": "b071edca2a6ff9c0f60f88b4a0756bcf7419cf9c",
+  "slurm_job_id": "9070070",
+  "slurm_node": "uc2n692",
+  "slurm_partition": "cpu_il",
+  "host": "uc2n692.localdomain"
+ }
+}

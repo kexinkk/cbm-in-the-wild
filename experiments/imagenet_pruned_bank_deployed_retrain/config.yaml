@@ -32,7 +32,7 @@ arms: [full,
        native50, native100, native200, native400, native800, native1200, native1600,
        dk50, dk100, dk200, dk400, dk800, dk1200, dk1600,
        rand50, rand100, rand200, rand400, rand800, rand1200, rand1600]
-extra_arms: [dkd200, dkd400, dkd1200]   # disjoint d_k at the peak-margin (200) and best-accuracy (1200) K
+extra_arms: [dkd200, dkd400, dkd1200, dkd1600]   # disjoint d_k at the peak-margin (200), best-accuracy (1200) and reported (1600) K
 ks: [50, 100, 200, 400, 800, 1200, 1600]   # sizes allowed for loco_<c>_<K> / geom<K> / dkres<K>
 seeds: [0, 1, 2]
 sev: 3
