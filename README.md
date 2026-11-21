@@ -15,11 +15,11 @@ concepts. Deployed, they face sensor noise, blur, weather and dead pixels, yet C
 far been evaluated on clean data only. We follow ten image corruptions through three CBMs
 (DCBM, Label-free CBM, Post-hoc CBM) on a frozen CLIP ViT-B/16, on ImageNet and CUB, and find:
 
-- **Corruption hurts all three CBMs.** Accuracy drops by up to 66 points on ImageNet and 72 on CUB, depending on corruption type and severity; Gaussian noise is harshest, patch masking mildest.
+- **Corruption hurts all three CBMs.** Accuracy drops by up to 66 points on ImageNet and 72 on CUB, depending on corruption type and severity. Gaussian noise is harshest for every model on both datasets. The mildest corruption is patch masking on ImageNet; on CUB it is fog for DCBM and structured dropout for LF-CBM and PCBM.
 - **Corruption reorders concepts.** The CLIP embedding direction is largely preserved (cosine $\geq 0.59$), yet the concept activation vector is reordered and the top-1 activated concept changes in 70–100% of images.
 - **Concepts differ in robustness, and the robust ones can be found.** A per-concept shift score $d_k$ ranks concepts consistently across corruptions. A head retrained with the model's own recipe on the most stable concepts only is above the deployed full-set head on corrupted images over a plateau of set sizes, for all three models on both datasets: by 0.5–1.1 points on ImageNet (at a clean cost of 0.3–0.5) and by 1.7–9.2 points on CUB. A random subset of the same size never is.
 
-![Corruptions](figures/corruption_example.png)
+![Corruptions](figures/corruption_examples.png)
 *Four natural corruptions from ImageNet-C and six sensor corruptions, at severity 3.*
 
 ## Setup
@@ -74,7 +74,7 @@ Each directory under `experiments/` holds the runner, its `config.yaml` and our 
 | Corruption calibration | `corruption_baselines`, `cub_corruption_calibration` | `run.py` |
 | Stage-wise propagation (Section 3, Appendix) | `{imagenet,cub}_c_propagation`, `{imagenet,cub}_{lfcbm,pcbm}_genericity` | `run_cell.py --task-id 0..49`, `embed_corrupted_test.py` (CUB), `run_propagation.py` |
 | Per-concept shift $d_k$ | `imagenet_concept_shift_robust_set`, `imagenet_{lfcbm,pcbm}_genericity`, `pruned_concepts_retrain_xfamily` (CUB) | `run.py`, `run_concept_shift.py`, `run.py --phase dk` |
-| Concept selection, head retrained (Section 4: figure and plateau table) | ImageNet: `imagenet_pruned_bank_deployed_retrain` (DCBM), `imagenet_pruned_concepts_family_retrain` (LF-CBM, PCBM); CUB: `pruned_concepts_retrain_xfamily` | `run.py`, then `aggregate.py`, `paper_figures.py`, `cub_genericity_figure.py` |
+| Concept selection, head retrained (Section 4: figure and plateau table) | ImageNet: `imagenet_pruned_bank_deployed_retrain` (DCBM), `imagenet_pruned_concepts_family_retrain` (LF-CBM, PCBM); CUB: `pruned_concepts_retrain_xfamily` | ImageNet: `run.py --phase {train,eval,summarize}`, then `paper_figures.py`; CUB: `run.py`, `aggregate.py`, `cub_genericity_figure.py` |
 | Relative shift $\tilde d_k$ for PCBM on CUB | `pruned_concepts_retrain_xfamily`, `cub_pcbm_dkn_consistency` | `run_dkn.py`, `aggregate.py` |
 | Head protocols (Appendix: zero-out, $L_2$ refit, own-penalty refit, retrain) | `cub_pruned_head_protocols`, `imagenet_pruned_valpool_refit`, `imagenet_dk_zero_out`, `dk_zero_out_sweep`, `protocol_kdagger_table` | `run.py`, `run_l2_sweep.py`, `run_reg_sweep.py`, `build_table.py` |
 | Three estimates of $d_k$ (test split, disjoint pool, LOCO) | `imagenet_dk_disjoint_pool`, `imagenet_loco_bestk`, `pruned_concepts_retrain_xfamily` (CUB arms `dkd<K>`, `loco_<c>_<K>`) | `embed_train_pool.py`, `compute_dk.py`, `score.py`, `aggregate.py` |
