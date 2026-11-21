@@ -15,7 +15,7 @@ regularizer is NOT the variable under test — the capacity-matched ablation
 refits its own head per (rank, K, seed) — so we use a fast dense L2 head here
 rather than PCBM's elastic-net SGD (documented deviation).
 
-PCBM_BRODEN_DIR points at
+Broden images are staged to $TMPDIR by the sbatch; PCBM_BRODEN_DIR points at
 the extracted `broden_concepts/` tree (<concept>/{positives,negatives}/*.png).
 """
 
@@ -133,6 +133,44 @@ def _build_cav_bank(broden_dir: Path, model, preprocess, cfg, device):
             kept, meta)
 
 
+def _build_attr_cav_bank(cfg, device):
+    """CUB attribute CAVs (added 2026-10-03, PCBM primary = CAV): the fork's get_cavs
+    procedure on the fork's CUB concept data (cub_concept_loaders: positives = train
+    images whose CLASS has the attribute after Koh's majority vote, >= 10 classes).
+    Embeddings are the cached clean train CLIP z (= encode_image of the same
+    preprocessed images), so no image forward is needed."""
+    from sklearn.svm import SVC
+
+    from .cub_attributes import class_attribute_labels, kept_attribute_names
+
+    assert cfg["dataset"] == "cub", "attribute CAVs are CUB-only"
+    n, C = int(cfg["n_samples"]), float(cfg["svm_C"])
+    rng = np.random.RandomState(int(cfg["seed"]))
+    keep, classes, label = class_attribute_labels()
+    names = kept_attribute_names(keep)
+    _, Xtr, ytr, emb_classes = load_emb_split("cub", "train")
+    assert list(emb_classes) == list(classes), "class order mismatch"
+    img_lab = label[ytr.numpy()]                                       # [N, A]
+    X = Xtr.numpy()
+    cavs, intercepts, norms, meta = [], [], [], []
+    for a, name in enumerate(names):
+        pos_pool, neg_pool = np.flatnonzero(img_lab[:, a] == 1), np.flatnonzero(img_lab[:, a] == 0)
+        pos = rng.choice(pos_pool, 2 * n, replace=len(pos_pool) < 2 * n)
+        neg = rng.choice(neg_pool, 2 * n, replace=len(neg_pool) < 2 * n)
+        X_tr, X_va = np.concatenate([X[pos[:n]], X[neg[:n]]]), np.concatenate([X[pos[n:]], X[neg[n:]]])
+        y_tr = y_va = np.concatenate([np.ones(n), np.zeros(n)])
+        svm = SVC(C=C, kernel="linear").fit(X_tr, y_tr)
+        cavs.append(svm.coef_.astype(np.float32))
+        intercepts.append(float(svm.intercept_[0]))
+        norms.append(float(np.linalg.norm(svm.coef_)))
+        meta.append({"concept": name, "attr_index_312": int(keep[a]), "n_pos_classes": int(label[:, a].sum()),
+                     "train_acc": float(svm.score(X_tr, y_tr)), "val_acc": float(svm.score(X_va, y_va))})
+    print(f"[cav_attr] {len(names)} CUB attributes, mean val_acc "
+          f"{np.mean([m['val_acc'] for m in meta]):.3f}", flush=True)
+    return (torch.tensor(np.concatenate(cavs, axis=0)), torch.tensor(intercepts, dtype=torch.float32),
+            torch.tensor(norms, dtype=torch.float32), names, meta)
+
+
 def _build_mm_bank(concepts, cfg, device):
     """Multimodal bank: unit-norm CLIP text features; intercepts=0, norms=1."""
     prompts = [c.replace("_", " ") for c in concepts]
@@ -217,6 +255,8 @@ def _build_one(bank: str, cfg, exp_dir, model, preprocess, broden_dir, device):
     if bank == "cav":
         cavs, intercepts, norms, concepts, cmeta = _build_cav_bank(
             broden_dir, model, preprocess, cfg, device)
+    elif bank == "cav_attr":
+        cavs, intercepts, norms, concepts, cmeta = _build_attr_cav_bank(cfg, device)
     else:
         # same valid-concept set as cav (row-aligned banks)
         concepts = _valid_concepts(broden_dir)
@@ -258,7 +298,7 @@ def run_stage_a(cfg: dict, exp_dir: Path) -> None:
     device = "cuda" if torch.cuda.is_available() else "cpu"
     banks = cfg.get("banks", ["cav", "mm"])
     broden_dir = None
-    if set(banks) & {"cav", "mm"}:
+    if set(banks) & {"cav", "mm"}:                     # cav_attr needs no Broden
         broden_dir = Path(os.environ["PCBM_BRODEN_DIR"])
         if not broden_dir.is_dir():
             raise FileNotFoundError(f"PCBM_BRODEN_DIR not found: {broden_dir}")
