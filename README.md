@@ -1,7 +1,5 @@
 # Concept Bottleneck Models in the Wild: Assessing Interpretability under Image Corruptions
 
-Paper on **[arXiv](https://arxiv.org/abs/XXXX.XXXXX)** (link coming soon).
-
 **Accepted at the Trustworthy AI for Good and the Self-Evolving Diversity-Driven Search for Robust AI Systems workshops, NeurIPS 2026.**
 
 Authors: Kexin Zhang, Katharina Prasse, Mishal Fatima, Margret Keuper (University of Mannheim)
@@ -100,17 +98,6 @@ The disjoint-pool and LOCO estimates of $d_k$ read corrupted copies of training 
 
 The paper figures are in `figures/`; `paper_figures.py`, `cub_genericity_figure.py` and
 `dk_zero_out_sweep/figure.py` redraw the selection figures from the result files.
-
-## Citation
-
-```bibtex
-@article{zhang2026cbmwild,
-  title   = {Concept Bottleneck Models in the Wild: Assessing Interpretability under Image Corruptions},
-  author  = {Zhang, Kexin and Prasse, Katharina and Fatima, Mishal and Keuper, Margret},
-  journal = {arXiv preprint arXiv:XXXX.XXXXX},
-  year    = {2026}
-}
-```
 
 ## Acknowledgements
 
