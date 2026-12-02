@@ -114,10 +114,10 @@ Without `--disjoint`, both scripts draw the test-split comparison instead.
 If you use our work, we would appreciate it if you cite the following BibTeX citation:
 
 ```bibtex
-@inproceedings{zhang2026cbmwild,
+@inproceedings{zhang2026concept,
   title     = {Concept Bottleneck Models in the Wild: Assessing Interpretability under Image Corruptions},
-  author    = {Zhang, Kexin and Prasse, Katharina and Fatima, Mishal and Keuper, Margret},
-  booktitle = {NeurIPS 2026 Workshop on Trustworthy AI for Good},
+  author    = {Kexin Zhang and Katharina Prasse and Mishal Fatima and Margret Keuper},
+  booktitle = {Trustworthy AI for Good (AI4GOOD) Workshop @ NeurIPS 2026},
   year      = {2026},
   url       = {https://openreview.net/forum?id=OxAL5DSut0}
 }
