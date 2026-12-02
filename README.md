@@ -1,24 +1,21 @@
 # Concept Bottleneck Models in the Wild: Assessing Interpretability under Image Corruptions
 
+Paper on **[arXiv](https://arxiv.org/abs/2611.40767)**.
+
 **Accepted at the Trustworthy AI for Good and the Self-Evolving Diversity-Driven Search for Robust AI Systems workshops, NeurIPS 2026.**
 
-Authors: Kexin Zhang, Katharina Prasse, Mishal Fatima, Margret Keuper (University of Mannheim)
-
-![Pipeline](figures/pipeline.png)
+Authors: Kexin Zhang, Katharina Prasse, Mishal Fatima, Margret Keuper
 
 ## Overview
 
 Concept Bottleneck Models (CBMs) route every prediction through named, human-auditable
-concepts. Deployed, they face sensor noise, blur, weather and dead pixels, yet CBMs have so
-far been evaluated on clean data only. We follow ten image corruptions through three CBMs
-(DCBM, Label-free CBM, Post-hoc CBM) on a frozen CLIP ViT-B/16, on ImageNet and CUB, and find:
+concepts, but they are mostly evaluated on clean benchmark images. We analyze how ten image
+corruptions that mimic real sensor failures affect three CBMs (DCBM, Label-free CBM, Post-hoc CBM)
+on a frozen CLIP ViT-B/16, on ImageNet and CUB, and find:
 
-- **Corruption hurts all three CBMs.** Accuracy drops by up to 66 points on ImageNet and 72 on CUB, depending on corruption type and severity. Gaussian noise is harshest for every model on both datasets. The mildest corruption is patch masking on ImageNet; on CUB it is fog for DCBM and structured dropout for LF-CBM and PCBM.
-- **Corruption reorders concepts.** The CLIP embedding direction is largely preserved (cosine $\geq 0.59$), yet the concept activation vector is reordered and the top-1 activated concept changes in 70–100% of images.
-- **Concepts differ in robustness, and the robust ones can be found.** A per-concept shift score $d_k$ ranks concepts consistently across corruptions. A head retrained with the model's own recipe on the most stable concepts only is above the deployed full-set head on corrupted images over a plateau of set sizes, for all three models on both datasets: by 0.5–1.1 points on ImageNet (at a clean cost of 0.3–0.5) and by 1.7–9.2 points on CUB. A random subset of the same size never is.
-
-![Corruptions](figures/corruption_examples.png)
-*Four natural corruptions from ImageNet-C and six sensor corruptions, at severity 3.*
+- **Corruption hurts all three CBMs.** Accuracy drops by up to 66 points on ImageNet and 73 on CUB, depending on corruption type and severity. Gaussian noise is harshest for every model on both datasets.
+- **The damage shows mainly in the concept activations.** At the harshest severity the CLIP embedding keeps a cosine similarity of at least 0.59 with its clean counterpart, yet the standardized concept activations are re-ranked so that the top concept changes in 82–91% of images on ImageNet and 89–100% on CUB on average.
+- **The reordering is uneven across concepts, and the stable ones can be found.** A per-concept shift score $d_k$, estimated on paired training images, measures how far each concept moves under corruption. A linear head retrained with the model's own recipe on the most stable concepts beats the deployed head on corrupted images for all three models, by 0.7–1.3 points on ImageNet and 1.8–9.5 points on CUB (severity-3 mean over ten corruption types), while a random subset of the same size never does. Clean accuracy drops by at most 0.5 points (1.6 for one model).
 
 ## Setup
 
@@ -43,7 +40,7 @@ also needs [SAM2](https://github.com/facebookresearch/sam2), installed from `thi
 ## Checkpoints
 
 ```bash
-bash scripts/download_checkpoints.sh   # ~40 MB from the GitHub releases, unpacked in place
+bash scripts/download_checkpoints.sh   # ~40 MB from the GitHub release v1.2, unpacked in place
 ```
 
 | Model (CLIP ViT-B/16) | Concepts | Clean top-1 accuracy (%) |
@@ -65,39 +62,69 @@ pieces of ImageNet / CUB images. Every deployed model is registered in
 
 Each directory under `experiments/` holds the runner, its `config.yaml` and our result files.
 
+In the paper, $d_k$ is estimated on paired **training** images: the full training split on CUB, and
+a disjoint pool of 50 images per class on ImageNet. These are the result arms `dkd<K>`
+(`dknd<K>` for the relative shift $\tilde d_k$ of PCBM on CUB). $K^\star$ is chosen by corrupted
+accuracy on the training split, and every reported accuracy is on the test set. The arms
+`dk<K>` / `dkn<K>` hold the test-split estimate, which the appendix compares against.
+
 | Paper | Experiment | Entry point |
 |---|---|---|
 | DCBM reproduction | `imagenet_baseline`, `cub_baseline` | `scripts/data_prep/{imagenet,cub}_*` (bank), then `run.py` |
 | LF-CBM and PCBM models | `{imagenet,cub}_{lfcbm,pcbm}_genericity` | `train_lfcbm.py`, `train_pcbm.py --bank mmL` (ImageNet) / `--bank cav_attr` (CUB) |
 | Corruption calibration | `corruption_baselines`, `cub_corruption_calibration` | `run.py` |
-| Stage-wise propagation (Section 3, Appendix) | `{imagenet,cub}_c_propagation`, `{imagenet,cub}_{lfcbm,pcbm}_genericity` | `run_cell.py --task-id 0..49`, `embed_corrupted_test.py` (CUB), `run_propagation.py` |
-| Per-concept shift $d_k$ | `imagenet_concept_shift_robust_set`, `imagenet_{lfcbm,pcbm}_genericity`, `pruned_concepts_retrain_xfamily` (CUB) | `run.py`, `run_concept_shift.py`, `run.py --phase dk` |
-| Concept selection, head retrained (Section 4: figure and plateau table) | ImageNet: `imagenet_pruned_bank_deployed_retrain` (DCBM), `imagenet_pruned_concepts_family_retrain` (LF-CBM, PCBM); CUB: `pruned_concepts_retrain_xfamily` | ImageNet: `run.py --phase {train,eval,summarize}`, then `paper_figures.py`; CUB: `run.py`, `aggregate.py`, `cub_genericity_figure.py` |
+| Stage-wise propagation (Section 3, Appendix D) | `{imagenet,cub}_c_propagation`, `{imagenet,cub}_{lfcbm,pcbm}_genericity` | `run_cell.py --task-id 0..49`, `embed_corrupted_test.py` (CUB), `run_propagation.py` |
+| Per-concept shift $d_k$ on the training split | `imagenet_dk_disjoint_pool` (ImageNet), `pruned_concepts_retrain_xfamily` (CUB) | `embed_train_pool.py`, `compute_dk.py`; `run.py --phase dk` |
+| Concept selection, head retrained (Section 4: figure and plateau table) | ImageNet: `imagenet_pruned_bank_deployed_retrain` (DCBM), `imagenet_pruned_concepts_family_retrain` (LF-CBM, PCBM); CUB: `pruned_concepts_retrain_xfamily` | ImageNet: `run.py --phase {train,eval}` (`run_vast.py` for the DCBM `dkd` cells); CUB: `run.py`; table: `pruned_concepts_retrain_xfamily/aggregate_dkd.py` |
 | Relative shift $\tilde d_k$ for PCBM on CUB | `pruned_concepts_retrain_xfamily`, `cub_pcbm_dkn_consistency` | `run_dkn.py`, `aggregate.py` |
-| Head protocols (Appendix: zero-out, $L_2$ refit, own-penalty refit, retrain) | `cub_pruned_head_protocols`, `imagenet_pruned_valpool_refit`, `imagenet_dk_zero_out`, `dk_zero_out_sweep`, `protocol_kdagger_table` | `run.py`, `run_l2_sweep.py`, `run_reg_sweep.py`, `build_table.py` |
-| Three estimates of $d_k$ (test split, disjoint pool, LOCO) | `imagenet_dk_disjoint_pool`, `imagenet_loco_bestk`, `pruned_concepts_retrain_xfamily` (CUB arms `dkd<K>`, `loco_<c>_<K>`) | `embed_train_pool.py`, `compute_dk.py`, `score.py`, `aggregate.py` |
+| Head protocols (Appendix E: zero-out, $L_2$ refit, own-penalty refit, retrain) | `cub_pruned_head_protocols`, `imagenet_pruned_valpool_refit`, `imagenet_dk_zero_out`, `dk_zero_out_sweep`, `protocol_kdagger_table` | `run.py`, `run_l2_sweep.py`, `run_reg_sweep.py`, `run_vast_dcbm.py`, `build_table.py` |
+| Three estimates of $d_k$ (training split, test split, LOCO) | `imagenet_dk_disjoint_pool`, `imagenet_loco_bestk`, `pruned_concepts_retrain_xfamily` (CUB arms `dkd<K>`, `dk<K>`, `loco_<c>_<K>`) | `compute_dk.py`, `score.py`, `aggregate.py` |
 | Zero-shot and linear-probe references | `zs_lp_baseline` | `run_zs_lp.py --dataset {imagenet,cub}` |
-| DCBM case study: capacity and crop geometry | `imagenet_concept_shift_robust_set`, `imagenet_crop_quality_dk` | `ablation_capacity_matched.py`, `run.py`, `run_causal.py` |
+| DCBM case study: capacity and crop geometry | `imagenet_concept_shift_robust_set`, `imagenet_crop_quality_dk`, `imagenet_pruned_bank_deployed_retrain` (arms `dkdres<K>`, `geom<K>`, `native<K>`) | `ablation_capacity_matched.py`, `run.py`, `run_causal.py`, `causal_pool.py` |
 
 The retrain runners are resumable: each call trains until a wall budget (`TRAIN_DEADLINE`
 for DCBM, `TIME_BUDGET_S` for LF-CBM/PCBM), and rerunning the same command continues.
 
 ```bash
-python experiments/imagenet_pruned_bank_deployed_retrain/run.py --phase train --arm dk1200 --seed 0
-python experiments/imagenet_pruned_bank_deployed_retrain/run.py --phase eval        # then --phase summarize
-python experiments/imagenet_pruned_concepts_family_retrain/run.py --family lfcbm --arm dk3600 --seed 0
+python experiments/imagenet_pruned_bank_deployed_retrain/run.py --phase train --arm dkd1200 --seed 0
+python experiments/imagenet_pruned_bank_deployed_retrain/run.py --phase eval
+python experiments/imagenet_pruned_concepts_family_retrain/run.py --family lfcbm --arm dkd3600 --seed 0
 python experiments/pruned_concepts_retrain_xfamily/run.py --phase dk --ds cub                 # d_k grids + deployed reference
-python experiments/pruned_concepts_retrain_xfamily/run.py --phase train --ds cub --family dcbm --only dk128:0
-python experiments/pruned_concepts_retrain_xfamily/aggregate.py
+python experiments/pruned_concepts_retrain_xfamily/run.py --phase train --ds cub --family dcbm --only dkd256:0
+python experiments/pruned_concepts_retrain_xfamily/aggregate_dkd.py                           # plateau table, both datasets
 ```
 
-The disjoint-pool and LOCO estimates of $d_k$ read corrupted copies of training images from
+The training-split estimates of $d_k$ read corrupted copies of training images from
 `data/train_cells/<dataset>/` (override with `CBM_TRAIN_CELL_ROOT`), written by
 `experiments/imagenet_dk_disjoint_pool/embed_train_pool.py` (ImageNet) and
 `experiments/cub_lfcbm_genericity/embed_corrupted_test.py --split train` (CUB).
 
-The paper figures are in `figures/`; `paper_figures.py`, `cub_genericity_figure.py` and
-`dk_zero_out_sweep/figure.py` redraw the selection figures from the result files.
+The paper's selection figures are redrawn from the result files into `figures/`:
+
+```bash
+python experiments/imagenet_pruned_bank_deployed_retrain/paper_figures.py --disjoint
+python experiments/pruned_concepts_retrain_xfamily/cub_genericity_figure.py --disjoint --dkn pcbm \
+    --out figures/cub_genericity_2panel_retrain_pcbmdkn_dkd.pdf
+```
+
+Without `--disjoint`, both scripts draw the test-split comparison instead.
+
+## Reference
+
+If you use our work, we would appreciate it if you cite the following BibTeX citation:
+
+```bibtex
+@inproceedings{zhang2026cbmwild,
+  title         = {Concept Bottleneck Models in the Wild: Assessing Interpretability under Image Corruptions},
+  author        = {Zhang, Kexin and Prasse, Katharina and Fatima, Mishal and Keuper, Margret},
+  booktitle     = {NeurIPS 2026 Workshops},
+  year          = {2026},
+  eprint        = {2611.40767},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2611.40767}
+}
+```
 
 ## Acknowledgements
 
