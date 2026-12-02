@@ -14,13 +14,7 @@
     "device": "cuda",
     "full_test": true
   },
-  "context": {
-    "git_commit": "07457100d2bfb66dda77fc498a3c483b16de0937",
-    "slurm_job_id": "5203383",
-    "slurm_node": "uc2n569",
-    "slurm_partition": "gpu_a100_short",
-    "host": "uc2n569.localdomain"
-  },
+  "context": {},
   "timing_seconds": {
     "forward": 378.36250710487366
   },

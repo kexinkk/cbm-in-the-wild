@@ -2,6 +2,5 @@
   "l2": 3e-05,
   "seed": 1,
   "val_acc": 0.8215551376342773,
-  "n_train": 1153049,
-  "git_sha": "ad23fe6-dirty"
+  "n_train": 1153049
 }

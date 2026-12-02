@@ -1,6 +1,6 @@
 # CUB pruned-head protocols (E18) and family-penalty strength sweep (E19)
 
-CUB, CLIP ViT-B/16. Top-1 %, clean (5,794 test) / corrupted (severity-3 mean over ten corruptions); derived columns in pp. Random = mean over three draws; d_k and full = 3-seed mean where seeds exist (L2 / zero-out: seed-free, one fit). Subsets = run C keep_ids. Test is never used for selection. Protocol details: `notes.md`.
+CUB, CLIP ViT-B/16. Top-1 %, clean (5,794 test) / corrupted (severity-3 mean over ten corruptions); derived columns in pp. Random = mean over three draws; d_k and full = 3-seed mean where seeds exist (L2 / zero-out: seed-free, one fit). Subsets = run C keep_ids. Test is never used for selection.
 
 ## E18 Protocol table (zero-out, L2 refit with C swept, family-recipe retrain)
 

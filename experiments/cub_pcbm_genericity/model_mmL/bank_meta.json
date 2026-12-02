@@ -2,7 +2,7 @@
   "bank": "mmL",
   "n_concepts": 329,
   "seed": 0,
-  "concept_source": "/pfs/data6/home/ma/ma_ma/ma_kezhang/dcbm-robustness/experiments/cub_lfcbm_genericity/model/concepts.txt",
+  "concept_source": "experiments/cub_lfcbm_genericity/model/concepts.txt",
   "concepts_sample": [
     {
       "concept": "A blue sheen on the wings",

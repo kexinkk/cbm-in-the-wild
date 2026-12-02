@@ -14,7 +14,6 @@
         "subset": 500,
         "seed": 42
       },
-      "git_commit": "318fd3de18a7725cd2a19d6d9b11b80a5be7f6e5",
       "elapsed_seconds": 286.7,
       "n_subset": 500,
       "corruptions": {

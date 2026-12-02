@@ -47,11 +47,6 @@
     "target_mean_test_accuracy": 0.7
   },
   "context": {
-    "git_commit": "33fc8c8e5df5a60b7a20b450bf23b827bd6fb993",
-    "slurm_job_id": "4099084",
-    "slurm_node": "uc3n071",
-    "slurm_partition": "gpu_h100",
-    "host": "uc3n071.localdomain",
     "dcbm_git_commit": "e8b2ed620a6db6a24cf194f8c26b8ab19ba06efb"
   },
   "timing_seconds": {

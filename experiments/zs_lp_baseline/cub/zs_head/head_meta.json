@@ -4,6 +4,5 @@
     "a photo of a {}, a type of bird."
   ],
   "logit_scale": 9.993266827570269,
-  "argmax_agreement_vs_cosine": 1.0,
-  "git_sha": "0fa7aac-dirty"
+  "argmax_agreement_vs_cosine": 1.0
 }

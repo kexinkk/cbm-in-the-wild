@@ -3,7 +3,7 @@
 # forward. Same cells / test population / corruption realizations as the CBM
 # families, so ZS/LP sit directly beside DCBM/LF-CBM/PCBM/CFM/SL-CBM.
 #
-# The deployed LP / ZS heads are registered in src/cbm_in_the_wild/families.yaml
+# The deployed LP / ZS heads are registered in src/cbm/families.yaml
 # (families `lp` and `zs`).
 
 clip_name: ViT-B/16

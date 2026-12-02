@@ -1,6 +1,6 @@
 # Fine-K zero-out sweep: summary
 
-Zero-out = deployed concept layer, scaler and head; pruned standardized inputs set to 0 (DCBM softmax over the full bank). d_k = keep the K lowest-d_k concepts (deterministic). Random = mean of three draws (min-max in the CSV). Top-1 %, clean test split / severity-3 mean over ten corruptions; gains in pp vs the deployed model (= K_full row). CI = paired per-image bootstrap, 2,000 resamples, 95 %. Protocol and reading rules: `notes.md`.
+Zero-out = deployed concept layer, scaler and head; pruned standardized inputs set to 0 (DCBM softmax over the full bank). d_k = keep the K lowest-d_k concepts (deterministic). Random = mean of three draws (min-max in the CSV). Top-1 %, clean test split / severity-3 mean over ten corruptions; gains in pp vs the deployed model (= K_full row). CI = paired per-image bootstrap, 2,000 resamples, 95 %.
 
 ## Crossing table (d_k arm)
 

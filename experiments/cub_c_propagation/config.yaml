@@ -10,7 +10,7 @@
 #
 # CUB delta vs ImageNet: no distributed CUB-C, so ALL 10 families are generated
 # in-memory from the clean CUB image at forward time (see
-# src/cbm_in_the_wild/cub_corruption_eval.py). corruption_set: combined gives the
+# src/corruptions/cub_corruption_eval.py). corruption_set: combined gives the
 # exact ImageNet task_id→cell order (natural 0-19, sensor 20-49).
 
 dataset: cub

@@ -13,13 +13,12 @@
 # Corruptions (per proposal §4.3):
 #   4 Hendrycks natural (CIFAR-10-C / ImageNet-C):
 #       motion_blur, gaussian_noise, jpeg_compression, fog
-#   6 custom sensor-level (src/cbm_in_the_wild/corruptions/sensor_c.py):
+#   6 custom sensor-level (src/corruptions/sensor_c.py):
 #       random_pixel_dropout, salt_and_pepper, sparse_random_occlusion,
 #       patch_masking, row_column_dropout, structured_pixel_dropout
 #
-# Severity ladder: SOFT (2026-04-26 recalibration). See notes.md for the
-# rationale + target PSNR/SSIM ranges. Strict-ladder evidence frozen at
-# experiments/corruption_baselines_strict/.
+# Severity ladder: SOFT (2026-04-26 recalibration). Target PSNR/SSIM ranges
+# per severity are in summary.json (the stricter first ladder is not released).
 
 subset_size: 500
 seed: 42

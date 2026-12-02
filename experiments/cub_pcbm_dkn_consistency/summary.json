@@ -1,6 +1,4 @@
 {
- "git_sha": "ccb6ed720680bd700dc3d62b6a1d3dc689e0766a",
- "aggregate_slurm_job": "8544071",
  "A_loco_transfer": {
   "K": {
    "14": {
@@ -637,12 +635,11 @@
    "tol": 0.001,
    "pass": true
   },
-  "head_file": "/pfs/data6/home/ma/ma_ma/ma_kezhang/dcbm-robustness/data/pruned_concepts_retrain_xfamily/cub/pcbm/heads/dkn84_seed0.pt",
-  "slurm_job": "8544033",
+  "head_file": "data/pruned_concepts_retrain_xfamily/cub/pcbm/heads/dkn84_seed0.pt",
   "overlap_dkn_dk_keep": 0.8452380952380952
  },
  "X_imagenet_pcbm_rho": {
-  "model_dir": "/pfs/data6/home/ma/ma_ma/ma_kezhang/dcbm-robustness/experiments/imagenet_pcbm_genericity/model_mmL",
+  "model_dir": "experiments/imagenet_pcbm_genericity/model_mmL",
   "K": 4589,
   "n_test": 50000,
   "rho_dk_sigma_proj_std": 0.11588525687362822,
@@ -656,19 +653,5 @@
   ],
   "sigma_clean_test_cv": 0.148856429930178,
   "note": "sigma = clean std of the raw activation z.c/||c||^2 the d_k table is measured on; proj_std = deployed train-set std (pcbm/concept_shift.py writes it as sigma)"
- },
- "slurm_jobs": [
-  "8544029 pcbmdkn A wave 1: dknd + locon K 28/84 (66 cells, 6 shards) 2026-11-11T23:37:59+01:00",
-  "8544030 pcbmdkn A wave 2: dknd + locon K 28/84 (66 cells, 6 shards) 2026-11-11T23:37:59+01:00",
-  "8544031 pcbmdkn B wave 1: zero/l2/reg on pcbm dkn84 (23 cells, 4 shards) 2026-11-11T23:38:00+01:00",
-  "8544032 pcbmdkn B wave 2: zero/l2/reg on pcbm dkn84 (23 cells, 4 shards) 2026-11-11T23:38:00+01:00",
-  "8544033 pcbmdkn C: E22 dkn84 seed0 (retrain + save head, explanation detail) 2026-11-11T23:38:00+01:00",
-  "8544034 pcbmdkn D: figure dws/figures/cub_genericity_2panel_retrain_4models_pcbmdkn.pdf + PNG 2026-11-11T23:38:00+01:00",
-  "8544035 pcbmdkn aggregate (after 8544030 8544032 8544033) 2026-11-11T23:38:00+01:00",
-  "8544030 8544032 cancelled (wave 2 no-ops: all 66 A cells and 27 B cell files written in wave 1) 2026-11-11T23:42:09+01:00",
-  "8544069 pcbmdkn A2 wave 1: dknd + locon K 14/56 (66 cells, 6 shards) 2026-11-11T23:45:00+01:00",
-  "8544070 pcbmdkn A2 wave 2: dknd + locon K 14/56 (66 cells, 6 shards) 2026-11-11T23:45:00+01:00",
-  "8544071 pcbmdkn aggregate rerun, LOCO K 14/28/56/84 (after 8544070) 2026-11-11T23:45:00+01:00",
-  "8544070 cancelled (wave 2 no-op: all 66 K 14/56 cells written by 8544069) 2026-11-11T23:47:20+01:00"
- ]
+ }
 }

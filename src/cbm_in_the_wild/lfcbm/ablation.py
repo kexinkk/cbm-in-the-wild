@@ -8,7 +8,7 @@ into the sev-3 eval; dk = all-sev secondary) or a random K-subset
 on a class-stratified held-out-val subsample, then eval clean (full test)
 and corrupt (sev-3 mean over the 10 families). No native-KMeans arm:
 LF-CBM concepts are text-derived, not cluster centroids, so "build small"
-has no direct analog (noted in notes.md).
+has no direct analog.
 
 d_k is the raw projection shift (concept_shift.py, DCBM-comparable). A
 dk_std_hold3 arm ranks on the recorded standardized twin so the figure

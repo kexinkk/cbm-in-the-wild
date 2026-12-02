@@ -594,11 +594,5 @@
    "corrupt_s": 0.000205
   }
  ],
- "context": {
-  "git_commit": "948606bc11f80e27402d875d725307c35726d9cb",
-  "slurm_job_id": "8162015",
-  "slurm_node": "uc2n842",
-  "slurm_partition": "cpu_il",
-  "host": "uc2n842.localdomain"
- }
+ "context": {}
 }

@@ -5,44 +5,20 @@
  "n_rows": 360,
  "parts": {
   "imagenet_dcbm_shard0of3.npz": {
-   "git_commit": "b071edca2a6ff9c0f60f88b4a0756bcf7419cf9c",
-   "slurm_job_id": "9070531",
-   "slurm_node": "uc2n570",
-   "slurm_partition": "gpu_a100_short",
-   "host": "uc2n570.localdomain",
-   "slurm_array": "0",
    "device": "cuda",
    "threads": 1,
    "seconds": 97.8820812702179
   },
   "imagenet_dcbm_shard1of3.npz": {
-   "git_commit": "b071edca2a6ff9c0f60f88b4a0756bcf7419cf9c",
-   "slurm_job_id": "9070532",
-   "slurm_node": "uc2n570",
-   "slurm_partition": "gpu_a100_short",
-   "host": "uc2n570.localdomain",
-   "slurm_array": "1",
    "device": "cuda",
    "threads": 1,
    "seconds": 97.69235014915466
   },
   "imagenet_dcbm_shard2of3.npz": {
-   "git_commit": "b071edca2a6ff9c0f60f88b4a0756bcf7419cf9c",
-   "slurm_job_id": "9070625",
-   "slurm_node": "uc2n573",
-   "slurm_partition": "gpu_a100_short",
-   "host": "uc2n573.localdomain",
-   "slurm_array": "2",
    "device": "cuda",
    "threads": 1,
    "seconds": 97.63777494430542
   }
  },
- "merge": {
-  "git_commit": "b071edca2a6ff9c0f60f88b4a0756bcf7419cf9c",
-  "slurm_job_id": "9070104",
-  "slurm_node": "uc2n844",
-  "slurm_partition": "cpu_il",
-  "host": "uc2n844.localdomain"
- }
+ "merge": {}
 }

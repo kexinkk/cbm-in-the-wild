@@ -49,11 +49,6 @@
     "target_mean_test_accuracy": 0.9
   },
   "context": {
-    "git_commit": "64c2cb62676e0153005977e022db7f55a838b62c",
-    "slurm_job_id": "local",
-    "slurm_node": "local",
-    "slurm_partition": "local",
-    "host": "uc3n991.localdomain",
     "dcbm_git_commit": "1c6a95eb95019b6e50e95fc5bc09b6531c8f83f1"
   },
   "timing_seconds": {

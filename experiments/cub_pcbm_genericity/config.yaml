@@ -1,4 +1,4 @@
-# PCBM genericity — CUB-200 (CVPR extension G3; scaffolded 2026-09-17).
+# PCBM genericity — CUB-200 (scaffolded 2026-09-17).
 #
 # Deployed pipeline: CLIP ViT-B/16 → PCBM concept margins → standardize →
 # head (NO input-dependent gate). Trained on cached clean embeddings
@@ -10,9 +10,9 @@
 #   cav — per-concept linear SVM on Broden concept images in CLIP ViT-B/16
 #         space (faithful primary; DATASET-AGNOSTIC — identical CAVs to the
 #         CIFAR/ImageNet PCBM points, only the standardizer + head are
-#         CUB-specific). See notes.md for why the post-hoc-cbm fork's *native*
-#         CUB CAVs (resnet18_cub backbone + CUB attribute pkls) are NOT usable
-#         with our CLIP pipeline.
+#         CUB-specific). The post-hoc-cbm fork's *native* CUB CAVs
+#         (resnet18_cub backbone + CUB attribute pkls) live in a different
+#         embedding space and are NOT usable with our CLIP pipeline.
 #   mm  — CLIP text-encoder embeddings of the same Broden concept names.
 #   mmL — (optional) CUB-specific text bank from the LF-CBM CUB concept list;
 #         requires cub_lfcbm_genericity stage-A first (see mm_large_concept_file).

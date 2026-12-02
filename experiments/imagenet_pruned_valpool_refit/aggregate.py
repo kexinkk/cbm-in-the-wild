@@ -7,7 +7,7 @@ columns = clean / corrupted (sev-3 mean over ten corruptions, top-1 %) per proto
 rows d_k - random and d_k - deployed (corrupted, pp). Random = mean over the three random draws.
 
 Sources
-- deployed head (sev-3): neurips/camera_ready/retrain_dk.md Section 1 table.
+- deployed head (sev-3): the deployed-model rows of the retrain summaries.
 - L2 refit: experiments/imagenet_{concept_shift_robust_set,lfcbm_genericity,pcbm_genericity}/
   *ablation_capacity_matched.csv (DCBM d_k = submitted dk_hold3 ranking; LF/PCBM d_k = dk).
 - zero-out: experiments/imagenet_dk_zero_out/zero_out.csv (variant mask, all-severity d_k).

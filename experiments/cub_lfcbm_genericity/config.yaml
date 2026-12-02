@@ -1,4 +1,4 @@
-# LF-CBM genericity — CUB-200 (CVPR extension G3; scaffolded 2026-09-17).
+# LF-CBM genericity — CUB-200 (scaffolded 2026-09-17).
 #
 # Deployed pipeline: CLIP ViT-B/16 → W_c concept projection → standardize
 # → sparse GLM-SAGA head. Trained entirely on cached clean embeddings

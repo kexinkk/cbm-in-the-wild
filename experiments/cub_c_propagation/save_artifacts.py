@@ -39,7 +39,7 @@ from cbm_in_the_wild.dcbm.persistence import load_cbm_artifacts  # noqa: E402
 BASELINE_DIR = CHECKPOINT_DIR / "cub_baseline"
 DCBM_REPO = Path(os.environ.get("DCBM_REPO", Path.home() / "DCBM"))
 
-# Best-val cell from experiments/cub_baseline (01_CUB.md §5a).
+# Best-val cell from experiments/cub_baseline.
 BEST_N_CLUSTERS = 1024
 BEST_LAMBDA = 1e-4
 BEST_LR = 1e-4

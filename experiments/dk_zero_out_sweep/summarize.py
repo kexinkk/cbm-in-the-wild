@@ -10,7 +10,7 @@ against the deployed reference). Per dataset x family:
   (3) K values with clean >= deployed - 0.5 pp and sev-3 > deployed (as contiguous grid runs)
   (4) (1)-(3) for the random arm (mean of the three draws, rand_step grid), no CI
   (5) per-corruption sev-3 at the K of (1, 0.5 pp) vs deployed
-Reading rules (notes.md) are applied verbatim and printed as the verdict.
+Reading rules (fixed before the sweep) are applied verbatim and printed as the verdict.
 """
 from __future__ import annotations
 
@@ -175,7 +175,7 @@ def main():
                    "(DCBM softmax over the full bank). d_k = keep the K lowest-d_k concepts (deterministic). "
                    "Random = mean of three draws (min-max in the CSV). Top-1 %, clean test split / severity-3 mean "
                    "over ten corruptions; gains in pp vs the deployed model (= K_full row). CI = paired per-image "
-                   "bootstrap, 2,000 resamples, 95 %. Protocol and reading rules: `notes.md`.", ""]
+                   "bootstrap, 2,000 resamples, 95 %.", ""]
     repro_md = ["## Reproduction checks", "",
                 "| dataset | family | rows checked | max abs diff (all compared accuracies) | pass (identical correct counts) |",
                 "|---|---|---|---|---|"]

@@ -83,6 +83,5 @@
     "a tattoo of the {}."
   ],
   "logit_scale": 9.444758696474572,
-  "argmax_agreement_vs_cosine": 1.0,
-  "git_sha": "ad23fe6-dirty"
+  "argmax_agreement_vs_cosine": 1.0
 }

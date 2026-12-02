@@ -45,13 +45,7 @@
    "corrupt_s": 0.00121
   }
  ],
- "context": {
-  "git_commit": "948606bc11f80e27402d875d725307c35726d9cb",
-  "slurm_job_id": "8207163",
-  "slurm_node": "uc2n644",
-  "slurm_partition": "cpu_il",
-  "host": "uc2n644.localdomain"
- },
+ "context": {},
  "name": "valpool_refit_k_sweep",
  "reg_mult": 0.01,
  "lambda_1": 1.0000000000000002e-06,
