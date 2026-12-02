@@ -115,14 +115,11 @@ If you use our work, we would appreciate it if you cite the following BibTeX cit
 
 ```bibtex
 @inproceedings{zhang2026cbmwild,
-  title         = {Concept Bottleneck Models in the Wild: Assessing Interpretability under Image Corruptions},
-  author        = {Zhang, Kexin and Prasse, Katharina and Fatima, Mishal and Keuper, Margret},
-  booktitle     = {NeurIPS 2026 Workshops},
-  year          = {2026},
-  eprint        = {2611.40767},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.CV},
-  url           = {https://arxiv.org/abs/2611.40767}
+  title     = {Concept Bottleneck Models in the Wild: Assessing Interpretability under Image Corruptions},
+  author    = {Zhang, Kexin and Prasse, Katharina and Fatima, Mishal and Keuper, Margret},
+  booktitle = {NeurIPS 2026 Workshop on Trustworthy AI for Good},
+  year      = {2026},
+  url       = {https://openreview.net/forum?id=OxAL5DSut0}
 }
 ```
 
